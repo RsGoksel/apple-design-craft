@@ -1,0 +1,12 @@
+{
+  "name": "apple-design-craft",
+  "description": "Apple Design Craft skill for Claude Code",
+  "owner": { "name": "Kadir Göksel Gündüz" },
+  "plugins": [
+    {
+      "name": "apple-design-craft",
+      "source": "./",
+      "description": "Design, build, and review interfaces in Apple's design language, for web and native apps."
+    }
+  ]
+}

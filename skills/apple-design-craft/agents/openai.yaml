@@ -1,0 +1,4 @@
+interface:
+  display_name: "Apple Design Craft"
+  short_description: "Apple-style web and native interface design"
+  default_prompt: "Use $apple-design-craft to design this screen in Apple's design language, then check its states, contrast, and keyboard use."
