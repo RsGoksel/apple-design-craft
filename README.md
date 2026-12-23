@@ -8,9 +8,14 @@ An agent skill for designing, building, and reviewing interfaces in Apple's desi
 
 ## What it does
 
-"Make it look like Apple" usually produces a giant headline and glass cards, even for a settings page. This skill makes the agent decide which kind of Apple interface is meant, then apply the rules for that kind:
+"Make it look like Apple" usually produces a generic web template with rounder corners, or a giant headline and glass cards on a settings page. This skill gives the agent three things instead: a composition that fits the task, working parts with the current macOS and iOS look, and a step where it looks at its own result and fixes it.
 
-- **Web apps, consoles, and product pages** each get their own layout, density, and type guidance.
+![The component kit on a wide screen: floating sidebar, list with a selected row, inspector](skills/apple-design-craft/assets/kit-desktop.png)
+
+![The component kit on a phone: list, details, new item sheet, dark appearance](skills/apple-design-craft/assets/kit-phone.png)
+
+- **Web apps** start from the component kit above, in light and dark.
+- **Product pages** get their own layout and type guidance.
 - **Native apps** get platform priorities and SwiftUI habits that match the guidelines.
 - **Reviews** separate HIG rules, WCAG criteria, and design judgment, so an opinion is not presented as a rule.
 
@@ -20,8 +25,17 @@ It also includes:
 | --- | --- |
 | [`references/`](skills/apple-design-craft/references) | Foundations, components, web, platforms, review checklist |
 | [`hig-index.md`](skills/apple-design-craft/references/hig-index.md) | The official page for each of 158 HIG topics |
-| [`tokens.css`](skills/apple-design-craft/assets/tokens.css) | Starter CSS tokens: light, dark, more contrast, less transparency, less motion |
+| [`kit.css`](skills/apple-design-craft/assets/kit.css) | Original component kit and color tokens: light, dark, more contrast, less transparency, less motion |
+| [`kit.html`](skills/apple-design-craft/assets/kit.html) | The kit as one small working app. Open it in a browser |
 | [`contrast.py`](skills/apple-design-craft/scripts/contrast.py) | Contrast checker that handles text on translucent surfaces |
+
+## Does it help?
+
+The same request, the same model (Codex), without the skill above and with it below:
+
+![A vet clinic's appointment screen made by Codex, without and with the skill](docs/codex-without-and-with.png)
+
+Claude Code and Codex got the same requests with and without the skill. Two AI judges then compared the screenshots without knowing which was which. They preferred the version made with the skill in 24 of 24 comparisons of app screens and in 14 of 16 comparisons of product pages. The test was small, the judges were AI, and some wording changed after the runs, so treat this as a good sign and not as proof.
 
 ## Install
 
@@ -60,7 +74,7 @@ Codex         $apple-design-craft Check this page against the HIG
 
 ## Sources and limits
 
-Sizes, colors, and rules were read from Apple's official pages in December 2026. The skill tells the agent to reopen the official page when an exact or current rule matters. The console measurements in `web.md` are observations of App Store Connect, not published Apple values.
+Sizes, colors, and rules were read from Apple's official pages in December 2026. The skill tells the agent to reopen the official page when an exact or current rule matters. Pixel values in `web.md` and `kit.css` are project choices or observations, not published Apple values. CSS can imitate a translucent bar, but it cannot reproduce Liquid Glass.
 
 Passing the checklist does not prove HIG or WCAG conformance, or App Review approval.
 

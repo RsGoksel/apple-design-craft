@@ -36,7 +36,7 @@ Skip what does not apply.
 
 **Access and input**
 - The main task works with the keyboard alone, and focus is always visible.
-- Text contrast is at least 4.5:1, or 3:1 when large. Control borders and icons reach 3:1.
+- Text contrast is at least 4.5:1, or 3:1 when large. Icons, focus rings, and whatever is needed to recognize a control reach 3:1.
 - Targets suit the input: about 44 for touch, 28 or more for a pointer.
 - Icon-only controls have names. Fields have visible labels.
 - Color, sound, hover, or a gesture is never the only way.

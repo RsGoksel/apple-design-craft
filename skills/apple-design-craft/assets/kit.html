@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Repairs</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+  /* Page-specific CSS only: column widths, and where cells go when a row stacks on a phone. */
+  .table .bike { width: 40%; }
+  .table .bike small { display: block; color: var(--text-2); }
+  .phone-title { display: none; }
+  @media (max-width: 760px) {
+    .phone-title { display: block; margin: 0 0 12px; }
+    .toolbar .title, .toolbar .search { display: none; }
+    .toolbar { justify-content: flex-end; }
+    .toolbar .capsule { display: none; } /* its actions need a selected row */
+    #new { width: var(--control); padding: 0; } #new span { display: none; }
+    .table tbody tr { grid-template-areas: "bike total" "status due"; row-gap: 2px; }
+    .table td.bike { grid-area: bike; width: auto; } .table td.status-cell { grid-area: status; font-size: 0.9375rem; }
+    .table td.due { grid-area: due; font-size: 0.9375rem; color: var(--text-2); text-align: end; } .table td.total { grid-area: total; }
+  }
+  @media (min-width: 761px) { .page .search { display: none; } }
+</style>
+</head>
+<body>
+<svg hidden>
+  <defs>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 1 5-3.8l-2.6 2.6 1.8 1.8 2.6-2.6a4 4 0 0 1-5.4 4.9L8 17.3a2.1 2.1 0 1 1-3-3l7.9-7.9"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.7 3.2-5.5 6.5-5.5s5.9 1.8 6.5 5.500M16 5a3.3 3.3 0 0 1 0 6.300M18 14.800c2 .7 3.2 2.5 3.5 5.2"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4.400v9.200L12 21l-8-4.400V7.400zM4.3 7.500L12 12l7.7-4.500M12 12v8.8"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.500L21 21"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M15 5v14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.5 4.500L19 7.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 5.500A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.500v7A2.5 2.5 0 0 0 5.5 16"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.500h6V7M6.5 7l.8 12.500h9.400L17.5 7"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <nav class="sidebar" aria-label="Sections">
+    <h2>Shop</h2>
+    <a class="nav-item" href="#" aria-current="page"><svg class="icon"><use href="#i-wrench"/></svg>Repairs<span class="count">5</span></a>
+    <a class="nav-item" href="#"><svg class="icon"><use href="#i-people"/></svg>Customers</a>
+    <a class="nav-item" href="#"><svg class="icon"><use href="#i-box"/></svg>Parts</a>
+    <h2>Account</h2>
+    <a class="nav-item" href="#"><svg class="icon"><use href="#i-gear"/></svg>Settings</a>
+  </nav>
+
+  <main class="main">
+    <header class="toolbar">
+      <div class="title"><strong>Repairs</strong><span id="count">5 bikes</span></div>
+      <div class="search"><svg class="icon"><use href="#i-search"/></svg><input type="search" data-search placeholder="Bike or customer" aria-label="Search repairs"></div>
+      <!-- Related icon actions share one capsule. The single prominent action stands alone. -->
+      <div class="capsule">
+        <button aria-label="Show details" id="toggle" aria-pressed="true"><svg class="icon"><use href="#i-panel"/></svg></button>
+        <button aria-label="More actions" id="more" popovertarget="menu"><svg class="icon"><use href="#i-more"/></svg></button>
+      </div>
+      <button class="button prominent" id="new" aria-label="New Repair"><svg class="icon"><use href="#i-plus"/></svg><span>New Repair</span></button>
+    </header>
+
+    <div class="page">
+      <h1 class="large-title phone-title">Repairs</h1>
+      <div class="search" style="margin-bottom: 12px"><svg class="icon"><use href="#i-search"/></svg><input type="search" data-search placeholder="Bike or customer" aria-label="Search repairs"></div>
+      <fieldset class="segmented">
+        <legend class="sr-only">Status</legend>
+        <label><input type="radio" name="f" value="" checked>All</label>
+        <label><input type="radio" name="f" value="wait">Waiting</label>
+        <label><input type="radio" name="f" value="ok">Ready</label>
+      </fieldset>
+      <table class="table" style="margin-top: 12px">
+        <thead><tr><th scope="col">Bike</th><th scope="col">Status</th><th scope="col">Due</th><th scope="col" class="num">Total</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>
+        <svg class="icon"><use href="#i-search"/></svg>
+        <h2>No Results</h2><p>Nothing matches this search and status.</p>
+        <button class="button" id="clear">Clear Search</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- The selected item is edited here, next to the list, so people keep their place. -->
+  <aside class="inspector" id="inspector" aria-label="Details" tabindex="-1">
+    <header><span id="i-title"></span><span class="saved" id="saved" role="status"></span><button class="button round" id="close" aria-label="Close details"><svg class="icon"><use href="#i-close"/></svg></button></header>
+    <div class="body">
+      <div class="group">
+        <label class="row"><span>Bike</span><input name="bike" autocomplete="off"></label>
+        <label class="row"><span>Customer</span><input name="who" autocomplete="off"></label>
+      </div>
+      <div class="group">
+        <label class="row"><span>Status</span><select class="value" name="status"><option value="wait">Waiting for parts</option><option value="ok">Ready</option></select></label>
+        <label class="row"><span>Due</span><input name="due"></label>
+        <label class="row"><span>Total</span><input name="total" inputmode="decimal"></label>
+      </div>
+      <div class="group">
+        <label class="row"><span>Text when ready<small>Sends one message.</small></span><input class="switch" type="checkbox" role="switch" checked></label>
+      </div>
+      <div class="group"><button class="row destructive" id="delete">Delete Repair…</button></div>
+    </div>
+  </aside>
+</div>
+
+<nav class="tabbar" aria-label="Sections">
+  <a class="tab" href="#" aria-current="page"><svg class="icon"><use href="#i-wrench"/></svg>Repairs</a>
+  <a class="tab" href="#"><svg class="icon"><use href="#i-people"/></svg>Customers</a>
+  <a class="tab" href="#"><svg class="icon"><use href="#i-box"/></svg>Parts</a>
+  <a class="tab" href="#"><svg class="icon"><use href="#i-gear"/></svg>Settings</a>
+</nav>
+
+<div class="menu" id="menu" popover>
+  <button id="copy"><svg class="icon"><use href="#i-copy"/></svg>Duplicate</button>
+  <hr>
+  <button id="menu-delete"><svg class="icon"><use href="#i-trash"/></svg>Delete…</button>
+</div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <header>
+    <button class="button round" aria-label="Cancel" data-close><svg class="icon"><use href="#i-close"/></svg></button>
+    <h2 id="sheet-title">New Repair</h2>
+    <button class="button round prominent" aria-label="Add" type="submit" form="form"><svg class="icon"><use href="#i-check"/></svg></button>
+  </header>
+  <form class="body" id="form" novalidate>
+    <div class="group">
+      <label class="row" id="bike-row"><span>Bike<small hidden>Enter a bike name.</small></span><input name="bike" placeholder="Required" autocomplete="off"></label>
+      <label class="row"><span>Customer</span><input name="who" placeholder="Optional" autocomplete="off"></label>
+    </div>
+    <p class="group-note">You can add the price and due date later.</p>
+  </form>
+</dialog>
+
+<dialog class="alert" id="alert" aria-labelledby="alert-title" aria-describedby="alert-text">
+  <h2 id="alert-title"></h2><p id="alert-text">Its notes and price are deleted too.</p>
+  <div class="actions"><button class="button" data-close autofocus>Cancel</button><button class="button destructive" id="confirm">Delete</button></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden><span></span><button class="button plain" id="undo">Undo</button></div>
+
+<script>
+const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
+let items = [
+  { id: 1, bike: "Brompton C Line", who: "Mina Okafor", status: "ok", due: "Today", total: "84" },
+  { id: 2, bike: "Surly Long Haul Trucker", who: "Jon Pereira", status: "wait", due: "Fri, Jan 8", total: "212" },
+  { id: 3, bike: "Cargo trike, blue", who: "Little Oak Nursery", status: "wait", due: "Mon, Jan 11", total: "340" },
+  { id: 4, bike: "Trek FX 2", who: "Aylin Demir", status: "ok", due: "Today", total: "35" },
+  { id: 5, bike: "Vintage Peugeot", who: "Sam Whitlock", status: "wait", due: "Not set", total: "0" },
+];
+let selected = 2, undoState = null, toastTimer;
+const phone = matchMedia("(max-width: 760px)");
+const label = { ok: "Ready", wait: "Waiting for parts" };
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const current = () => items.find(i => i.id === selected);
+
+function render() {
+  const f = $("[name=f]:checked").value, q = all("[data-search]").map(i => i.value).join("").trim().toLowerCase();
+  const list = items.filter(i => (!f || i.status === f) && (i.bike + i.who).toLowerCase().includes(q));
+  $("#rows").innerHTML = list.map(i => `<tr data-id="${i.id}" aria-selected="${i.id === selected}">
+    <td class="bike"><button class="open">${esc(i.bike)}</button><small>${esc(i.who)}</small></td>
+    <td class="status-cell"><span class="status ${i.status}">${label[i.status]}</span></td>
+    <td class="due">${esc(i.due)}</td><td class="num total">$${esc(i.total)}</td></tr>`).join("");
+  $("#empty").hidden = list.length > 0; $(".table").hidden = !list.length;
+  $("#count").textContent = `${list.length} ${list.length === 1 ? "bike" : "bikes"}`;
+}
+function openItem(id) {
+  selected = id; const i = current(); render();
+  $("#inspector").hidden = !i; $("#toggle").setAttribute("aria-pressed", !!i);
+  if (!i) return;
+  $("#i-title").textContent = i.bike; $("#saved").textContent = "";
+  all("#inspector [name]").forEach(el => el.value = i[el.name]);
+}
+function toast(text, before) {
+  undoState = before; $("#toast span").textContent = text; $("#undo").hidden = !before; $("#toast").hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => $("#toast").hidden = true, 6000);
+}
+function closeDetails() { const id = selected; openItem(null); $(`[data-id="${id}"] .open`)?.focus(); }
+
+$("#rows").onclick = e => { const r = e.target.closest("tr"); if (r) { openItem(+r.dataset.id); phone.matches && $("#inspector").focus(); } };
+$("#inspector").oninput = e => { if (e.target.name) { current()[e.target.name] = e.target.value; $("#i-title").textContent = current().bike; $("#saved").textContent = "Saved"; render(); } };
+all("[data-search], [name=f]").forEach(el => el.oninput = render);
+$("#clear").onclick = () => { all("[data-search]").forEach(i => i.value = ""); $("[name=f]").checked = true; render(); };
+$("#close").onclick = closeDetails;
+$("#toggle").onclick = () => selected ? closeDetails() : openItem(items[0]?.id);
+$("#new").onclick = () => { $("#form").reset(); $("#bike-row small").hidden = true; $("#sheet").showModal(); $("#form [name=bike]").focus(); };
+all("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
+$("#form").onsubmit = e => {
+  e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)), bad = !d.bike.trim();
+  $("#bike-row").classList.toggle("invalid", bad); $("#bike-row small").hidden = !bad;
+  if (bad) return $("#form [name=bike]").focus();
+  const id = Date.now(); items = [{ id, status: "wait", due: "Not set", total: "0", ...d }, ...items];
+  $("#sheet").close(); phone.matches ? render() : openItem(id); toast("Repair added");
+};
+$("#menu").onclick = e => e.target.closest("button") && $("#menu").hidePopover();
+$("#menu").ontoggle = e => { // place the menu under its button
+  if (e.newState !== "open") return; const b = $("#more").getBoundingClientRect(), m = $("#menu");
+  m.style.cssText = `inset:auto;top:${b.bottom + 6}px;left:${Math.max(8, Math.min(b.left, innerWidth - m.offsetWidth - 8))}px`;
+};
+$("#copy").onclick = () => { if (!current()) return; const id = Date.now(); items = [...items, { ...current(), id }]; openItem(id); toast("Repair duplicated"); };
+const ask = () => { if (current()) { $("#alert-title").textContent = `Delete “${current().bike}”?`; $("#alert").showModal(); } };
+$("#delete").onclick = $("#menu-delete").onclick = ask;
+$("#confirm").onclick = () => { const before = items; items = items.filter(i => i.id !== selected); $("#alert").close(); openItem(null); toast("Repair deleted", before); $("#undo").focus(); };
+$("#undo").onclick = () => { items = undoState; $("#toast").hidden = true; render(); $("#rows .open").focus(); };
+addEventListener("keydown", e => e.key === "Escape" && phone.matches && !$("#inspector").hidden && !$("dialog[open]") && closeDetails());
+openItem(phone.matches ? null : selected);
+</script>
+</body>
+</html>

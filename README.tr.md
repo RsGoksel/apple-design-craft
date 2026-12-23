@@ -8,9 +8,14 @@ Apple'ın tasarım dilinde arayüz tasarlamak, kodlamak ve incelemek için bir a
 
 ## Ne işe yarar?
 
-"Apple gibi olsun" denince sonuç genellikle dev bir başlık ve cam kartlar olur, istenen şey bir ayarlar ekranı olsa bile. Bu skill, ajana önce hangi tür Apple arayüzünün istendiğini belirletir, sonra o türün kurallarını uygulatır:
+"Apple gibi olsun" denince sonuç genellikle köşeleri yuvarlatılmış sıradan bir web şablonu olur. Bu skill ajana üç şey verir: işe uygun bir yerleşim, güncel macOS ve iOS görünümünde çalışan hazır parçalar ve kendi sonucuna bakıp düzelttiği bir adım.
 
-- **Web uygulaması, yönetim paneli ve ürün sayfası** için ayrı yerleşim, yoğunluk ve yazı rehberi
+![Parça kütüphanesinin geniş ekran görünümü: yüzen kenar çubuğu, seçili satırı olan liste, ayrıntı paneli](skills/apple-design-craft/assets/kit-desktop.png)
+
+![Parça kütüphanesinin telefon görünümü: liste, ayrıntı, yeni kayıt kartı, koyu tema](skills/apple-design-craft/assets/kit-phone.png)
+
+- **Web uygulamaları** yukarıdaki parça kütüphanesiyle başlar, açık ve koyu tema hazırdır
+- **Ürün sayfaları** için ayrı yerleşim ve yazı rehberi
 - **Native uygulamalar** için platform öncelikleri ve rehbere uygun SwiftUI alışkanlıkları
 - **İncelemelerde** HIG kuralı, WCAG ölçütü ve tasarım yorumu ayrı ayrı belirtilir
 
@@ -20,8 +25,17 @@ Apple'ın tasarım dilinde arayüz tasarlamak, kodlamak ve incelemek için bir a
 | --- | --- |
 | [`references/`](skills/apple-design-craft/references) | Temeller, bileşenler, web, platformlar, inceleme listesi |
 | [`hig-index.md`](skills/apple-design-craft/references/hig-index.md) | 158 HIG konusunun resmî sayfaları |
-| [`tokens.css`](skills/apple-design-craft/assets/tokens.css) | Başlangıç CSS değişkenleri: açık, koyu, yüksek kontrast, az saydamlık, az hareket |
+| [`kit.css`](skills/apple-design-craft/assets/kit.css) | Özgün parça kütüphanesi ve renk değişkenleri: açık, koyu, yüksek kontrast, az saydamlık, az hareket |
+| [`kit.html`](skills/apple-design-craft/assets/kit.html) | Kütüphanenin küçük, çalışan bir uygulama hâli. Tarayıcıda açın |
 | [`contrast.py`](skills/apple-design-craft/scripts/contrast.py) | Saydam yüzeydeki yazıyı da hesaplayan kontrast denetleyicisi |
+
+## İşe yarıyor mu?
+
+Aynı istek, aynı model (Codex). Üstte skill'siz, altta skill'li sonuç:
+
+![Codex'in yaptığı veteriner randevu ekranı, skill'siz ve skill'li](docs/codex-without-and-with.png)
+
+Claude Code ve Codex'e aynı istekler skill'li ve skill'siz verildi. İki yapay zekâ hakem, hangisinin hangisi olduğunu bilmeden ekran görüntülerini karşılaştırdı. Uygulama ekranlarında 24 karşılaştırmanın 24'ünde, ürün sayfalarında 16 karşılaştırmanın 14'ünde skill'li sonucu seçtiler. Deneme küçüktü, hakemler yapay zekâydı ve bazı ifadeler denemelerden sonra değişti. Bunu kanıt değil, iyi bir işaret olarak görün.
 
 ## Kurulum
 
@@ -60,7 +74,7 @@ Codex         $apple-design-craft Bu sayfa HIG'e uygun mu, incele
 
 ## Kaynaklar ve sınırlar
 
-Ölçüler, renkler ve kurallar Aralık 2026'da Apple'ın resmî sayfalarından okundu. Kesin veya güncel bir kural gerektiğinde skill, ajana resmî sayfayı yeniden açtırır. `web.md` içindeki panel ölçüleri App Store Connect üzerinde yapılan gözlemlerdir, Apple'ın yayımladığı değerler değildir.
+Ölçüler, renkler ve kurallar Aralık 2026'da Apple'ın resmî sayfalarından okundu. Kesin veya güncel bir kural gerektiğinde skill, ajana resmî sayfayı yeniden açtırır. `web.md` ve `kit.css` içindeki piksel değerleri proje tercihi veya gözlemdir, Apple'ın yayımladığı değerler değildir. CSS saydam bir çubuğu taklit edebilir ama Liquid Glass'ı birebir üretemez.
 
 Kontrol listesinden geçmek HIG veya WCAG uygunluğunu ya da App Review onayını kanıtlamaz.
 

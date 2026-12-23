@@ -55,7 +55,7 @@ Published values for reference. The increased-contrast column is a better starti
 | Yellow | `#FFCC00` | `#FFD600` | `#A16A00` | `#FEDF43` |
 | Green | `#34C759` | `#30D158` | `#008932` | `#4AD968` |
 
-The older `#007AFF` blue predates the June 2025 update. White text on `#0088FF` reaches only 3.5:1, so it suits large or bold labels, not small web text. The colors in [../assets/tokens.css](../assets/tokens.css) were chosen for web contrast and are not Apple's system palette.
+The older `#007AFF` blue predates the June 2025 update. White text on `#0088FF` reaches only 3.5:1, so it suits large or bold labels, not small web text. The colors in [../assets/kit.css](../assets/kit.css) were chosen for web contrast and are not Apple's system palette.
 
 ## Contrast
 
