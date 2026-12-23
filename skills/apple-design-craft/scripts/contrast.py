@@ -8,8 +8,9 @@ Usage:
   contrast.py "#1d1d1f on rgb(255 255 255 / 0.72) over #000"
 
 A color is #rgb, #rrggbb, #rrggbbaa, rgb(...), or rgba(...). "over" gives the backdrop behind a
-translucent surface. Without it, white and black are both tried and the lower
-result is reported. Exits with 1 if any pair is below --min (default 4.5).
+translucent surface. A translucent surface requires an explicit opaque backdrop:
+black and white endpoints alone cannot establish its worst contrast. Exits with 1
+if any pair is below --min (default 4.5), or 2 for invalid/unknown inputs.
 """
 import argparse
 import re
@@ -71,9 +72,7 @@ def check(pair):
         return ratio(foreground, surface, backdrop), ""
     if surface[3] == 1:
         return ratio(foreground, surface, surface), ""
-    results = {name: ratio(foreground, surface, parse(name)) for name in ("#ffffff", "#000000")}
-    worst = min(results, key=results.get)
-    return results[worst], f" (worst backdrop: {worst})"
+    raise ValueError("a translucent surface requires an opaque backdrop via 'over COLOR'; black/white endpoints cannot prove contrast")
 
 
 def main():
@@ -81,6 +80,8 @@ def main():
     parser.add_argument("pairs", nargs="+", metavar="PAIR")
     parser.add_argument("--min", type=float, default=4.5, help="required ratio (default: 4.5)")
     args = parser.parse_args()
+    if not 1 <= args.min <= 21:
+        parser.error("--min must be between 1 and 21")
     failed = False
     for pair in args.pairs:
         try:

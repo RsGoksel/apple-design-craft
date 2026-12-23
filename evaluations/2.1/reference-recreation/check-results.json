@@ -1,0 +1,101 @@
+{
+  "assertionCount": 18,
+  "checkGroupCount": 11,
+  "browserVersion": "161.0.8219.4",
+  "viewport": "1280×800 CSS px",
+  "deviceScaleFactor": 1,
+  "appearance": "light",
+  "geometry": {
+    ".topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 62
+    },
+    ".sidebar": {
+      "x": 0,
+      "y": 62,
+      "width": 225,
+      "height": 738
+    },
+    "main": {
+      "x": 225,
+      "y": 62,
+      "width": 1055,
+      "height": 738
+    },
+    ".pageheading": {
+      "x": 263,
+      "y": 94,
+      "width": 979,
+      "height": 65
+    },
+    ".section": {
+      "x": 263,
+      "y": 159,
+      "width": 979,
+      "height": 254
+    },
+    ".fields": {
+      "x": 263,
+      "y": 220,
+      "width": 979,
+      "height": 162
+    },
+    ".versions": {
+      "x": 263,
+      "y": 413,
+      "width": 979,
+      "height": 203.5
+    },
+    "table": {
+      "x": 263,
+      "y": 475,
+      "width": 979,
+      "height": 141.5
+    },
+    ".app-id": {
+      "x": 263,
+      "y": 646.5,
+      "width": 979,
+      "height": 16
+    },
+    "#name": {
+      "x": 263,
+      "y": 245,
+      "width": 473.5,
+      "height": 32
+    },
+    "#language": {
+      "x": 768.5,
+      "y": 245,
+      "width": 473.5,
+      "height": 32
+    },
+    "#subtitle": {
+      "x": 263,
+      "y": 350,
+      "width": 473.5,
+      "height": 32
+    },
+    "#category": {
+      "x": 768.5,
+      "y": 350,
+      "width": 473.5,
+      "height": 32
+    }
+  },
+  "checks": [
+    "Editable name and subtitle",
+    "Language and category selections",
+    "Save status visible and localStorage write",
+    "All four values retained after reload",
+    "Whitespace-only name rejected; focus moved to invalid field",
+    "Error clears on valid input",
+    "Version dialog opens by Enter",
+    "Modal focus containment, Escape and focus return",
+    "Navigation shows honest local preview state",
+    "No horizontal page overflow at reference viewport",
+    "No browser page errors"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "version": "2.1.0",
+  "recorded": "2026-12-23",
+  "files": {
+    "skills/apple-design-craft/SKILL.md": "922da26265a9e75b8c2013506245b2cbc0f9a7f0a534323ce5d44e475c10c6c2",
+    "skills/apple-design-craft/agents/openai.yaml": "eb16d4122b15248505fbd89953c83b24d1611ffd819a4f9ac7e625b99c0a7dc8",
+    "skills/apple-design-craft/assets/kit-desktop.png": "7d021e8571ca2f2b4a46b21a782d7fe8b354c314f55fb4dfe7276cb75b3a2fae",
+    "skills/apple-design-craft/assets/kit-phone.png": "eddbc83a92d4f849758b414e744543697767cabf90455e16b0e7f9961ca26fcf",
+    "skills/apple-design-craft/assets/kit.css": "b0947e71dbcca49479c832062a027818008309263610df93d9b56cb4a1e7092f",
+    "skills/apple-design-craft/assets/kit.html": "29adb1408d794f88c046521c0d5da094c47dbc0c71f2a7ba2762fae9d7fc35df",
+    "skills/apple-design-craft/references/components.md": "efcfd6ce6cdad7574feeb57d0fe8dac7048ac2fdec53fef1149960525e7a0cb7",
+    "skills/apple-design-craft/references/foundations.md": "d5faf5286e8c3977ef34a854cd1546ac0ebf7642a0d8b8507e3d117051170128",
+    "skills/apple-design-craft/references/hig-index.md": "8308d3f95d4402484c2edda28850505dbf644cc45f6c7f95b399609948881356",
+    "skills/apple-design-craft/references/platforms.md": "754566bb92faade7edec503c65389ce5a53d1773dd5a11cdf78a3dbc0fb1c141",
+    "skills/apple-design-craft/references/review.md": "393a440850251532513bf9994812b7322737dc194abb2f98d85605c76fc3a60d",
+    "skills/apple-design-craft/references/visual-matching.md": "e8ec32d1bac4ba4d8351f36aedc7ee32521c41629b1513391894d1aa51bcf931",
+    "skills/apple-design-craft/references/web.md": "d5640201354fae29d4bf72c00fdb4a5e4b699d95704d8eae7a2afdcc9a341520",
+    "skills/apple-design-craft/scripts/contrast.py": "e477afb07c5679b3a019e832fe1234d945c1dde0bf4558511dc6377169228ff0"
+  }
+}

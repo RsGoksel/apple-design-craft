@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Yazar kaydı</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bg: #f2f2f6; --surface: #ffffff; --text: #1d1d1f; --secondary: #68686d;
+  --fill: #e9e9ed; --fill-hover: #dfdfe4; --border: #8b8b91; --line: #e2e2e7;
+  --accent: #0071e3; --accent-press: #005fc2; --accent-text: #0064c8; --selection: #e1effd;
+  --error: #c9000f; --success: #187533; --scrim: rgb(0 0 0 / .28);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1c1c1e; --surface: #2c2c2e; --text: #f5f5f7; --secondary: #b5b5ba;
+    --fill: #3b3b3e; --fill-hover: #48484c; --border: #8e8e93; --line: #4c4c50;
+    --accent: #006bd6; --accent-press: #0059b3; --accent-text: #6cb6ff; --selection: #153c63;
+    --error: #ff8a82; --success: #4cd471; --scrim: rgb(0 0 0 / .55); }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 .9375rem/1.5 var(--font); -webkit-text-size-adjust: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+::selection { background: var(--selection); }
+header { max-width: 728px; margin-inline: auto; padding: 44px 24px 26px; }
+header .context { margin: 0 0 8px; color: var(--secondary); font-size: .8125rem; }
+h1 { margin: 0; font-size: 2rem; line-height: 1.2; font-weight: 700; letter-spacing: -.025em; }
+header .intro { margin: 12px 0 0; color: var(--secondary); max-width: 58ch; }
+main { max-width: 728px; margin-inline: auto; padding: 0 24px 28px; }
+fieldset { border: 0; margin: 0 0 26px; padding: 0; min-width: 0; }
+legend { padding: 0 0 10px 4px; font-size: 1rem; font-weight: 600; }
+.section { background: var(--surface); border-radius: 18px; padding: 22px 24px; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.field { min-width: 0; }
+.field.wide { grid-column: 1 / -1; }
+label { display: block; font-weight: 550; margin: 0 0 7px; }
+.optional { font-size: .8125rem; color: var(--secondary); font-weight: 400; }
+input, textarea, select { display: block; width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); line-height: 1.4; }
+input::placeholder, textarea::placeholder { color: var(--secondary); opacity: 1; }
+textarea { resize: vertical; min-height: 102px; }
+#biography { min-height: 126px; }
+select { padding-inline-end: 32px; }
+input[aria-invalid="true"], textarea[aria-invalid="true"], select[aria-invalid="true"] { border: 2px solid var(--error); padding: 9px 11px; }
+.note, .error { margin: 6px 0 0; font-size: .8125rem; overflow-wrap: anywhere; }
+.note { color: var(--secondary); }
+.error { color: var(--error); }
+.section > p:first-child { margin: 0 0 18px; color: var(--secondary); }
+#iban-field { margin-top: 20px; }
+#iban { font-variant-numeric: tabular-nums; letter-spacing: .035em; text-transform: uppercase; }
+#draft-status { min-height: 1.5em; margin: -6px 4px 14px; color: var(--secondary); font-size: .8125rem; }
+#save-feedback { margin: 0 4px 16px; padding: 12px 14px; border-radius: 10px; background: var(--surface); overflow-wrap: anywhere; }
+#save-feedback[data-kind="success"] { color: var(--success); }
+#save-feedback[data-kind="error"] { color: var(--error); }
+.actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding-top: 20px; border-top: 1px solid var(--line); }
+.button { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 10px 23px; border: 0; border-radius: 99px; background: var(--fill); line-height: 1.4; font-weight: 550; }
+.button:hover { background: var(--fill-hover); }
+.button.primary { background: var(--accent); color: #fff; }
+.button.primary:hover { background: var(--accent-press); }
+.button.destructive { color: var(--error); }
+.footer-note { margin: 16px 4px 0; font-size: .8125rem; color: var(--secondary); }
+dialog { width: min(400px, calc(100% - 32px)); padding: 25px; border: 0; border-radius: 24px; color: var(--text); background: var(--surface); box-shadow: 0 20px 70px rgb(0 0 0 / .2); }
+dialog::backdrop { background: var(--scrim); }
+dialog h2 { margin: 0; font-size: 1.1875rem; line-height: 1.3; }
+dialog p { color: var(--secondary); margin: 10px 0 20px; }
+dialog .dialog-actions { display: grid; gap: 10px; }
+#paused { padding: 26px; border-radius: 18px; background: var(--surface); }
+#paused h2 { margin: 0; font-size: 1.25rem; }
+#paused p { color: var(--secondary); }
+#paused .button { margin-top: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 600px) {
+  body { font-size: 1.0625rem; }
+  header { padding: 28px 20px 24px; }
+  h1 { font-size: 2.125rem; }
+  main { padding-inline: 16px; }
+  .section { padding: 20px 16px; border-radius: 18px; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+  legend { font-size: 1.0625rem; padding-inline-start: 4px; }
+  .optional, .note, .error, #draft-status, .footer-note { font-size: .875rem; }
+  .actions .button { flex: 1; padding-inline: 16px; }
+  .actions { padding-bottom: env(safe-area-inset-bottom); }
+}
+@media (prefers-contrast: more) {
+  :root { --border: var(--text); --line: var(--secondary); }
+  input, select, textarea { border-width: 2px; }
+}
+@media (prefers-reduced-motion: no-preference) { .button { transition: background .15s; } }
+</style>
+</head>
+<body>
+<header>
+  <p class="context">Yayınevi · Yazarlar</p>
+  <h1 id="page-title">Yazar kaydı</h1>
+  <p class="intro">İletişim ve telif ödeme bilgilerini ekleyin. İsteğe bağlı olarak belirtilen alan dışındaki tüm alanlar zorunludur.</p>
+</header>
+<main>
+  <form id="author-form" novalidate aria-labelledby="page-title">
+    <fieldset>
+      <legend>İletişim bilgileri</legend>
+      <div class="section fields">
+        <div class="field wide">
+          <label for="name">Ad soyad</label>
+          <input id="name" name="name" autocomplete="name" maxlength="160" required aria-describedby="name-error">
+          <p class="error" id="name-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="email">E-posta</label>
+          <input id="email" name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="none" maxlength="254" required aria-describedby="email-error">
+          <p class="error" id="email-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="phone">Telefon</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+90 5xx xxx xx xx" maxlength="40" required aria-describedby="phone-note phone-error">
+          <p class="note" id="phone-note">Ülke koduyla birlikte yazın.</p>
+          <p class="error" id="phone-error" hidden></p>
+        </div>
+        <div class="field wide">
+          <label for="country">Ülke</label>
+          <input id="country" name="country" list="country-list" autocomplete="country-name" maxlength="120" required aria-describedby="country-error">
+          <datalist id="country-list"><option value="Türkiye"><option value="Almanya"><option value="Birleşik Krallık"><option value="Fransa"></datalist>
+          <p class="error" id="country-error" hidden></p>
+        </div>
+        <div class="field wide">
+          <label for="address">Adres</label>
+          <textarea id="address" name="address" autocomplete="street-address" rows="3" maxlength="1000" required aria-describedby="address-note address-error"></textarea>
+          <p class="note" id="address-note">Mahalle, sokak, bina, posta kodu ve şehir.</p>
+          <p class="error" id="address-error" hidden></p>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Yazar hakkında</legend>
+      <div class="section">
+        <div class="field">
+          <label for="biography">Biyografi <span class="optional">· İsteğe bağlı</span></label>
+          <textarea id="biography" name="biography" rows="4" maxlength="2000" aria-describedby="biography-note biography-error"></textarea>
+          <p class="note" id="biography-note">En fazla 2.000 karakter.</p>
+          <p class="error" id="biography-error" hidden></p>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Telif ödemeleri</legend>
+      <div class="section">
+        <div class="field">
+          <label for="payment">Ödeme yöntemi</label>
+          <select id="payment" name="payment" required aria-describedby="payment-error">
+            <option value="">Yöntem seçin</option>
+            <option value="bank">Banka transferi</option>
+            <option value="later">Henüz belirlemedim</option>
+          </select>
+          <p class="error" id="payment-error" hidden></p>
+        </div>
+        <div class="field" id="iban-field" hidden>
+          <label for="iban">IBAN</label>
+          <input id="iban" name="iban" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="42" disabled aria-describedby="iban-note iban-error">
+          <p class="note" id="iban-note">IBAN’ı ülke koduyla birlikte yazın. Boşluk kullanabilirsiniz.</p>
+          <p class="error" id="iban-error" hidden></p>
+        </div>
+      </div>
+    </fieldset>
+    <p id="draft-status" role="status" aria-live="polite">Taslak bu tarayıcıda otomatik korunur.</p>
+    <p id="save-feedback" role="status" aria-live="polite" hidden></p>
+    <p class="sr-only" id="error-summary" role="alert"></p>
+    <div class="actions">
+      <button type="button" id="cancel" class="button">Vazgeç</button>
+      <button type="submit" id="save" class="button primary">Kaydet</button>
+    </div>
+    <p class="footer-note">Örnek sayfa: Kaydet, kaydı yalnızca bu tarayıcıda saklar. Bilgiler yayınevine gönderilmez.</p>
+  </form>
+  <section id="paused" hidden aria-labelledby="paused-title">
+    <h2 id="paused-title" tabindex="-1">Kayıt duraklatıldı</h2>
+    <p id="paused-copy">Taslak bu tarayıcıda korundu. Hazır olduğunuzda devam edebilirsiniz.</p>
+    <button type="button" id="resume" class="button primary">Kayda dön</button>
+  </section>
+</main>
+<dialog id="cancel-dialog" aria-labelledby="cancel-title" aria-describedby="cancel-copy">
+  <h2 id="cancel-title">Kaydı bırakmak istiyor musunuz?</h2>
+  <p id="cancel-copy">Taslağı koruyarak ara verebilir veya bu formdaki değişiklikleri silebilirsiniz.</p>
+  <div class="dialog-actions">
+    <button type="button" id="keep-editing" class="button" autofocus>Düzenlemeye devam et</button>
+    <button type="button" id="keep-draft" class="button">Taslağı koru ve çık</button>
+    <button type="button" id="discard-draft" class="button destructive">Değişiklikleri sil ve çık</button>
+  </div>
+</dialog>
+<script>
+(() => {
+  'use strict';
+  const form = document.getElementById('author-form');
+  const dialog = document.getElementById('cancel-dialog');
+  const status = document.getElementById('draft-status');
+  const feedback = document.getElementById('save-feedback');
+  const summary = document.getElementById('error-summary');
+  const paused = document.getElementById('paused');
+  const fields = ['name', 'email', 'phone', 'country', 'address', 'biography', 'payment', 'iban'];
+  const DRAFT = 'author-registration-demo.v1.draft';
+  const SAVED = 'author-registration-demo.v1.saved';
+  const touched = new Set();
+  let saved = null;
+  let storageAvailable = true;
+  const el = id => document.getElementById(id);
+  const data = () => Object.fromEntries(fields.map(id => [id, el(id).value]));
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const empty = () => Object.fromEntries(fields.map(id => [id, '']));
+  function storageRead(key) {
+    const value = localStorage.getItem(key);
+    if (!value) return null;
+    const item = JSON.parse(value);
+    if (!item || typeof item !== 'object' || fields.some(id => typeof item[id] !== 'string')) return null;
+    return Object.fromEntries(fields.map(id => [id, item[id]]));
+  }
+  function restore(values) { fields.forEach(id => { el(id).value = values[id] || ''; }); syncPayment(); }
+  function syncPayment() {
+    const bank = el('payment').value === 'bank';
+    el('iban-field').hidden = !bank;
+    el('iban').disabled = !bank;
+    el('iban').required = bank;
+    if (!bank) setError('iban', '');
+  }
+  function preserveDraft() {
+    try {
+      localStorage.setItem(DRAFT, JSON.stringify(data()));
+      storageAvailable = true;
+      if (status.textContent !== 'Taslak bu tarayıcıda korunuyor.') status.textContent = 'Taslak bu tarayıcıda korunuyor.';
+      return true;
+    } catch (_) {
+      storageAvailable = false;
+      status.textContent = 'Taslak saklanamıyor. Bilgiler sayfa açıkken korunur; sayfayı kapatmayın.';
+      return false;
+    }
+  }
+  function setError(id, message) {
+    el(id + '-error').textContent = message;
+    el(id + '-error').hidden = !message;
+    el(id).setAttribute('aria-invalid', String(Boolean(message)));
+  }
+  function validIBAN(value) {
+    const normalized = value.replace(/\s/g, '').toUpperCase();
+    if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(normalized)) return false;
+    const rotated = normalized.slice(4) + normalized.slice(0, 4);
+    let remainder = 0;
+    for (const char of rotated) {
+      const digits = /[A-Z]/.test(char) ? String(char.charCodeAt(0) - 55) : char;
+      for (const digit of digits) remainder = (remainder * 10 + Number(digit)) % 97;
+    }
+    return remainder === 1;
+  }
+  function validate(id) {
+    const value = el(id).value.trim();
+    let message = '';
+    if (id === 'name' && !value) message = 'Adınızı ve soyadınızı yazın.';
+    if (id === 'email' && (!value || !el(id).validity.valid)) message = 'Geçerli bir e-posta adresi yazın.';
+    if (id === 'phone') {
+      const digits = value.replace(/\D/g, '');
+      if (!/^\+[\d\s().-]+$/.test(value) || digits.length < 7 || digits.length > 15) message = 'Telefonu ülke koduyla yazın; örneğin +90 5xx xxx xx xx.';
+    }
+    if (id === 'country' && !value) message = 'Ülkeyi seçin veya adını yazın.';
+    if (id === 'address' && !value) message = 'Açık adresinizi yazın.';
+    if (id === 'biography' && value.length > 2000) message = 'Biyografiyi 2.000 karaktere kısaltın.';
+    if (id === 'payment' && !['bank', 'later'].includes(value)) message = 'Bir ödeme yöntemi seçin.';
+    if (id === 'iban' && el('payment').value === 'bank' && !validIBAN(value)) message = 'IBAN’ı kontrol edin. Ülke kodu dahil eksiksiz yazın.';
+    setError(id, message);
+    return !message;
+  }
+  fields.forEach(id => {
+    el(id).addEventListener('blur', () => { touched.add(id); validate(id); });
+    el(id).addEventListener('input', () => {
+      if (id === 'payment') syncPayment();
+      if (touched.has(id)) validate(id);
+      feedback.hidden = true;
+      summary.textContent = '';
+      preserveDraft();
+    });
+  });
+  el('payment').addEventListener('change', () => {
+    syncPayment();
+    if (touched.has('payment')) validate('payment');
+    preserveDraft();
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    feedback.hidden = true;
+    const invalid = fields.filter(id => { touched.add(id); return !validate(id); });
+    if (invalid.length) {
+      summary.textContent = invalid.length + ' alanı kontrol edin. Bilgileriniz formda korundu.';
+      el(invalid[0]).focus();
+      return;
+    }
+    const values = data();
+    try {
+      localStorage.setItem(SAVED, JSON.stringify(values));
+      saved = values;
+      try { localStorage.removeItem(DRAFT); } catch (_) { /* The saved record is already written. */ }
+      feedback.dataset.kind = 'success';
+      feedback.textContent = 'Yazar kaydı bu tarayıcıya kaydedildi. Bilgiler yayınevine gönderilmedi.';
+      status.textContent = 'Tüm değişiklikler bu tarayıcıda kayıtlı.';
+      storageAvailable = true;
+      summary.textContent = '';
+    } catch (_) {
+      storageAvailable = false;
+      feedback.dataset.kind = 'error';
+      feedback.textContent = 'Kayıt saklanamadı. Tarayıcının depolama iznini kontrol edip Kaydet’i yeniden deneyin. Bilgileriniz formda duruyor.';
+      summary.textContent = 'Kayıt saklanamadı. Bilgileriniz formda duruyor.';
+    }
+    feedback.hidden = false;
+    feedback.scrollIntoView({ block: 'nearest' });
+  });
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'Tab') return;
+    const buttons = [...dialog.querySelectorAll('button:not([disabled])')];
+    const first = buttons[0], last = buttons[buttons.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
+  el('cancel').addEventListener('click', () => dialog.showModal());
+  el('keep-editing').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    if (!form.hidden) el('cancel').focus();
+  });
+  function pause(copy) {
+    form.hidden = true;
+    paused.hidden = false;
+    el('paused-copy').textContent = copy;
+    dialog.close();
+    el('paused-title').focus();
+  }
+  el('keep-draft').addEventListener('click', () => {
+    if (!preserveDraft()) {
+      el('cancel-copy').textContent = 'Tarayıcı taslağı saklayamıyor. Girdikleriniz burada duruyor. Düzenlemeye devam edin veya değişiklikleri silin.';
+      return;
+    }
+    pause('Taslak bu tarayıcıda korundu. Hazır olduğunuzda devam edebilirsiniz.');
+  });
+  el('discard-draft').addEventListener('click', () => {
+    try { localStorage.removeItem(DRAFT); }
+    catch (_) {
+      el('cancel-copy').textContent = 'Saklanan taslak silinemedi. Tarayıcı depolama iznini kontrol edip tekrar deneyin. Girdikleriniz formda duruyor.';
+      return;
+    }
+    restore(saved || empty());
+    touched.clear();
+    fields.forEach(id => setError(id, ''));
+    feedback.hidden = true;
+    summary.textContent = '';
+    status.textContent = saved ? 'Son kaydedilen bilgiler yüklendi.' : 'Taslak bu tarayıcıda otomatik korunur.';
+    pause(saved ? 'Değişiklikler silindi. Son kaydedilen yazar bilgileri korundu.' : 'Taslak silindi. Yeni bir kayıt için forma dönebilirsiniz.');
+  });
+  el('resume').addEventListener('click', () => {
+    paused.hidden = true;
+    form.hidden = false;
+    el('name').focus();
+  });
+  window.addEventListener('beforeunload', event => {
+    if (!storageAvailable && !same(data(), saved || empty())) { event.preventDefault(); event.returnValue = ''; }
+  });
+  try {
+    saved = storageRead(SAVED);
+    const draft = storageRead(DRAFT);
+    if (draft) { restore(draft); status.textContent = 'Önceki taslağınız geri yüklendi.'; }
+    else if (saved) { restore(saved); status.textContent = 'Son kaydedilen yazar bilgileri yüklendi.'; }
+  } catch (_) {
+    storageAvailable = false;
+    status.textContent = 'Önceki taslak okunamadı. Bilgiler sayfa açıkken korunur.';
+  }
+  // Native suggestions stay optional; any country name can be entered.
+  try {
+    const codes = 'AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'.split(' ');
+    const names = new Intl.DisplayNames(['tr'], { type: 'region' });
+    const list = el('country-list');
+    list.replaceChildren(...codes.map(code => names.of(code)).sort((a, b) => a.localeCompare(b, 'tr')).map(name => {
+      const option = document.createElement('option'); option.value = name; return option;
+    }));
+  } catch (_) { /* Static suggestions remain available. */ }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+PASS   4.96:1  #68686d on #f2f2f6
+PASS   5.54:1  #68686d on #ffffff
+PASS   4.69:1  #ffffff on #0071e3
+PASS   6.01:1  #c9000f on #ffffff
+PASS   8.33:1  #b5b5ba on #1c1c1e
+PASS   5.15:1  #ffffff on #006bd6
+PASS   6.11:1  #ff8a82 on #2c2c2e

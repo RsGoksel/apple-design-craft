@@ -14,7 +14,7 @@ An agent skill for designing, building, and reviewing interfaces in Apple's desi
 
 ![The component kit on a phone: list, details, new item sheet, dark appearance](skills/apple-design-craft/assets/kit-phone.png)
 
-- **Web apps** start from the component kit above, in light and dark.
+- **Web apps** can reuse the relevant kit parts, in light and dark; existing systems and exact references take priority.
 - **Product pages** get their own layout and type guidance.
 - **Native apps** get platform priorities and SwiftUI habits that match the guidelines.
 - **Reviews** separate HIG rules, WCAG criteria, and design judgment, so an opinion is not presented as a rule.
@@ -29,13 +29,20 @@ It also includes:
 | [`kit.html`](skills/apple-design-craft/assets/kit.html) | The kit as one small working app. Open it in a browser |
 | [`contrast.py`](skills/apple-design-craft/scripts/contrast.py) | Contrast checker that handles text on translucent surfaces |
 
-## Does it help?
+## Development comparisons
 
-The same request, the same model (Codex), without the skill above and with it below:
+![Codex’s vet appointment screen from the 2.0 development round, without and with the skill](docs/codex-without-and-with.png)
 
-![A vet clinic's appointment screen made by Codex, without and with the skill](docs/codex-without-and-with.png)
+Earlier 2.0 development rounds compared **6 app pairs from two briefs** and **4 product-page pairs from two briefs**. Two AI judges rated both image orders, yielding 24/24 app ratings and 14/16 product ratings in favor of the skill. These are repeated ratings, not 40 independent experiments; the skill changed between rounds and outputs were rerun. Screenshot preferences do not establish functionality or the quality of version 2.1. [Method and limits](docs/evaluation.md).
 
-Claude Code and Codex got the same requests with and without the skill. Two AI judges then compared the screenshots without knowing which was which. They preferred the version made with the skill in 24 of 24 comparisons of app screens and in 14 of 16 comparisons of product pages. The test was small, the judges were AI, and some wording changed after the runs, so treat this as a good sign and not as proof.
+## What changed in 2.1
+
+- Separate paths for reference recreation, original Apple-inspired UI, native work, and review.
+- Forms, navigation, and save behavior follow the task rather than forcing the kit’s sample composition.
+- Same-scale screenshot comparison, intermediate widths, keyboard/modal focus, and actual interaction checks.
+- Fixes and regression checks for the kit’s search, editing, narrow layouts, and contrast calculations.
+
+[Validation record](docs/validation-2.1.md) · [Related Apple design skills found on the web](docs/apple-design-skills.md)
 
 ## Install
 

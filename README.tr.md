@@ -14,7 +14,7 @@ Apple'ın tasarım dilinde arayüz tasarlamak, kodlamak ve incelemek için bir a
 
 ![Parça kütüphanesinin telefon görünümü: liste, ayrıntı, yeni kayıt kartı, koyu tema](skills/apple-design-craft/assets/kit-phone.png)
 
-- **Web uygulamaları** yukarıdaki parça kütüphanesiyle başlar, açık ve koyu tema hazırdır
+- **Web uygulamaları** ilgili kit parçalarını kullanabilir; mevcut tasarım sistemi ve birebir referans önceliklidir. Açık ve koyu tema hazırdır
 - **Ürün sayfaları** için ayrı yerleşim ve yazı rehberi
 - **Native uygulamalar** için platform öncelikleri ve rehbere uygun SwiftUI alışkanlıkları
 - **İncelemelerde** HIG kuralı, WCAG ölçütü ve tasarım yorumu ayrı ayrı belirtilir
@@ -29,13 +29,20 @@ Apple'ın tasarım dilinde arayüz tasarlamak, kodlamak ve incelemek için bir a
 | [`kit.html`](skills/apple-design-craft/assets/kit.html) | Kütüphanenin küçük, çalışan bir uygulama hâli. Tarayıcıda açın |
 | [`contrast.py`](skills/apple-design-craft/scripts/contrast.py) | Saydam yüzeydeki yazıyı da hesaplayan kontrast denetleyicisi |
 
-## İşe yarıyor mu?
+## Geliştirme karşılaştırmaları
 
-Aynı istek, aynı model (Codex). Üstte skill'siz, altta skill'li sonuç:
+![Codex’in 2.0 geliştirme turundaki veteriner randevu ekranı, skill’siz ve skill’li](docs/codex-without-and-with.png)
 
-![Codex'in yaptığı veteriner randevu ekranı, skill'siz ve skill'li](docs/codex-without-and-with.png)
+Önceki 2.0 geliştirme turlarında iki uygulama brief’inden üretilen **6 ekran çifti**, iki ürün brief’inden üretilen **4 ekran çifti** karşılaştırıldı. İki yapay zekâ hakemin iki görsel sırasındaki tekrarlı oyları uygulamada 24/24, ürün sayfalarında 14/16 skill lehineydi. Bunlar 40 bağımsız deney değildir; turlar arasında skill değişti ve yeniden denemeler yapıldı. Görsel oylar işlevselliği veya 2.1’in başarısını kanıtlamaz. [Yöntem ve sınırlar](docs/evaluation.md).
 
-Claude Code ve Codex'e aynı istekler skill'li ve skill'siz verildi. İki yapay zekâ hakem, hangisinin hangisi olduğunu bilmeden ekran görüntülerini karşılaştırdı. Uygulama ekranlarında 24 karşılaştırmanın 24'ünde, ürün sayfalarında 16 karşılaştırmanın 14'ünde skill'li sonucu seçtiler. Deneme küçüktü, hakemler yapay zekâydı ve bazı ifadeler denemelerden sonra değişti. Bunu kanıt değil, iyi bir işaret olarak görün.
+## 2.1’de ne değişti?
+
+- Referansı birebir eşleme, yeni Apple esintili tasarım, native uygulama ve inceleme için ayrı yollar.
+- Kitin görünümünü her göreve zorlamayan form, gezinme ve kaydetme kararları.
+- Eşit ölçekte ekran karşılaştırması; ara genişlik, klavye, modal odak ve gerçek etkileşim kontrolleri.
+- Kitin arama, düzenleme, dar ekran ve kontrast hesaplama hataları için düzeltmeler ve regresyon kontrolleri.
+
+[Doğrulama kaydı](docs/validation-2.1.md) · [Web’de bulunan ilgili Apple tasarım skill’leri](docs/apple-design-skills.md)
 
 ## Kurulum
 

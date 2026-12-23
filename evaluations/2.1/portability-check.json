@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-23",
+  "method": "Copied archived examples to a different temporary directory; npm ci from the author directory; ran portable scripts without original absolute paths",
+  "playwright": "1.66.1",
+  "browser": "161.0.8219.4",
+  "authorChecksPassed": 25,
+  "referenceAssertionsPassed": 18,
+  "note": "Repeated checks of the same examples, not independent tasks or cross-engine testing"
+}

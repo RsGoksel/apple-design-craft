@@ -1,0 +1,8 @@
+{
+  "name": "apple-design-craft-author-forward-check",
+  "version": "0.0.0",
+  "private": true,
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

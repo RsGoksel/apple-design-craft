@@ -1,0 +1,112 @@
+{
+  "environment": {
+    "browser": "159.0.8154.107",
+    "executable": "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+    "platform": "darwin",
+    "node": "v26.13.1",
+    "evidence": "Headless browser viewport emulation; not a real iPhone or Safari"
+  },
+  "checks": [
+    {
+      "check": "Empty form has no horizontal overflow at 1280px",
+      "result": "passed"
+    },
+    {
+      "check": "Empty submit shows adjacent field errors and focuses name",
+      "result": "passed"
+    },
+    {
+      "check": "IBAN is hidden and disabled before bank choice",
+      "result": "passed"
+    },
+    {
+      "check": "Bank choice reveals required IBAN",
+      "result": "passed"
+    },
+    {
+      "check": "Invalid IBAN blocks save, error appears next to field, other values remain",
+      "result": "passed"
+    },
+    {
+      "check": "Toggling payment preserves entered IBAN",
+      "result": "passed"
+    },
+    {
+      "check": "Draft survives reload, including conditional IBAN",
+      "result": "passed"
+    },
+    {
+      "check": "Valid save writes local record before success feedback",
+      "result": "passed"
+    },
+    {
+      "check": "Cancel opens native modal with safe initial focus",
+      "result": "passed"
+    },
+    {
+      "check": "Modal background cannot receive focus",
+      "result": "passed"
+    },
+    {
+      "check": "Dialog traps keyboard focus",
+      "result": "passed"
+    },
+    {
+      "check": "Escape closes dialog and returns focus to cancel",
+      "result": "passed"
+    },
+    {
+      "check": "Keep draft pauses form",
+      "result": "passed"
+    },
+    {
+      "check": "Resume retains unsaved input",
+      "result": "passed"
+    },
+    {
+      "check": "Discard restores last saved record, removes draft",
+      "result": "passed"
+    },
+    {
+      "check": "Intermediate 768px has no horizontal overflow",
+      "result": "passed"
+    },
+    {
+      "check": "390px has no horizontal overflow and full-size controls",
+      "result": "passed"
+    },
+    {
+      "check": "Open dialog fits 320px viewport",
+      "result": "passed"
+    },
+    {
+      "check": "320px has no horizontal overflow",
+      "result": "passed"
+    },
+    {
+      "check": "200% text at 320px has no horizontal overflow",
+      "result": "passed"
+    },
+    {
+      "check": "Dark increased-contrast reduced-motion rendering has no overflow",
+      "result": "passed"
+    },
+    {
+      "check": "Saved record survives reload",
+      "result": "passed"
+    },
+    {
+      "check": "Long name, address, and 2000-character biography retain values without page overflow",
+      "result": "passed"
+    },
+    {
+      "check": "No uncaught browser exceptions",
+      "result": "passed"
+    },
+    {
+      "check": "Failed local write shows error, keeps entered values, and never reports success",
+      "result": "passed"
+    }
+  ],
+  "errors": []
+}
